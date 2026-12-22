@@ -12,7 +12,7 @@
 | `docker-entrypoint.sh` | точка входа: chown, хуки, удержание контейнера            |
 | `hooks.sh`             | библиотека запуска хуков                                  |
 | `app.sh`               | сборка образа: `./app.sh`, `-v <версия>`, `clean`, `help` |
-| `example/`             | пример `compose.yaml` и `.env`                            |
+| `example/`             | пример `compose.yaml`                                     |
 | `.dockerignore`        | исключения из контекста сборки                            |
 
 ## Сборка

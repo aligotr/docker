@@ -3,13 +3,28 @@ set -eu
 
 # Переменные
 PROJECT_NAME="pocketbase"
-DEVELOPER="aligotr"
+IMAGE_PREFIX="${IMAGE_PREFIX:-aligotr}"
 IMAGE_VERSION="0.43.3"
+PLATFORMS="${PLATFORMS:-linux/amd64,linux/arm64}"
+
+#
+build() {
+  tag=$(printf '%s' "$IMAGE_VERSION" | cut -d. -f1-2)
+  image="${IMAGE_PREFIX}/${PROJECT_NAME}"
+  docker build --build-arg IMAGE_VERSION="${IMAGE_VERSION}" \
+    -t "${image}:${tag}" \
+    -t "${image}:latest" \
+    "$@" .
+}
 
 #
 default() {
-  tag=$(printf '%s' "$IMAGE_VERSION" | cut -d. -f1-2)
-  docker build --build-arg IMAGE_VERSION="${IMAGE_VERSION}" -t "${DEVELOPER}/${PROJECT_NAME}:${tag}" .
+  build
+}
+
+# Сборка и публикация из GitHub Actions
+github() {
+  build --platform "${PLATFORMS}" --push
 }
 
 # Вспомогательные функции
@@ -45,6 +60,7 @@ help() {
 ────────────────────────────────────
 Собрать образ: ./app.sh
 Собрать с версией: ./app.sh -v 0.42.1
+Собрать для GitHub Actions: ./app.sh github
 Удалить не используемые docker-ресурсы: ./app.sh clean
 Справка: ./app.sh help
 ${clean_details}
@@ -79,6 +95,10 @@ while [ $# -gt 0 ]; do
     echo "Версия сборки: ${IMAGE_VERSION}"
     default
     shift 2
+    ;;
+  github)
+    github
+    exit 0
     ;;
   clean|clear)
     clean

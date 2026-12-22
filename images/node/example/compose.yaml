@@ -1,12 +1,12 @@
 services:
   dev:
-    container_name: ${APP_NAME}-dev
-    image: aligotr/${APP_NAME}:${APP_IMAGE_TAG}
+    container_name: node-dev
+    image: aligotr/node:24   # GHCR (GitHub Actions): ghcr.io/aligotr/node:24
     build:
       context: ..
       dockerfile: Dockerfile
       args:
-        IMAGE_VERSION: ${APP_IMAGE_VERSION}
+        IMAGE_VERSION: 24.24.0
     # volumes:
     #   - ./data/app/:/srv/app/:rw
     #   - ./data/home/:/home/node/:rw
@@ -23,10 +23,10 @@ services:
     #   APP_CHOWN_VERBOSE: "false"        # true - печатать каждый chown-файл; false - только счётчик
     # labels:
     #   - traefik.enable=true
-    #   - traefik.http.routers.${APP_NAME}-dev.rule=Host(`dev.${APP_HOST}`)
-    #   - traefik.http.routers.${APP_NAME}-dev.entrypoints=web-80,websecure-443
-    #   - traefik.http.services.${APP_NAME}-dev.loadbalancer.server.port=8080
+    #   - traefik.http.routers.node-dev.rule=Host(`dev.localhost`)
+    #   - traefik.http.routers.node-dev.entrypoints=web-80,websecure-443
+    #   - traefik.http.services.node-dev.loadbalancer.server.port=8080
 
 x-arcane:
   tags: [{ name: "aligotr", color: "green" }]
-  # urls: ["https://${APP_HOST}", "https://dev.${APP_HOST}"]
+  # urls: ["https://localhost", "https://dev.localhost"]

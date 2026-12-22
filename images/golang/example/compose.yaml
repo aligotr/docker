@@ -1,12 +1,12 @@
 services:
   dev:
-    container_name: ${APP_NAME}-dev
-    image: aligotr/${APP_NAME}:${APP_IMAGE_TAG}
+    container_name: golang-dev
+    image: aligotr/golang:1.27   # GHCR (GitHub Actions): ghcr.io/aligotr/golang:1.27
     build:
       context: ..
       dockerfile: Dockerfile
       args:
-        IMAGE_VERSION: ${APP_IMAGE_VERSION}
+        IMAGE_VERSION: 1.27.5
     # volumes:
     #   - ./data/app/:/srv/app/:rw
     #   - ./data/home/:/home/app/:rw
@@ -22,10 +22,10 @@ services:
     #   APP_CHOWN_VERBOSE: "false"        # true - печатать каждый chown-файл; false - только счётчик
     # labels:
     #   - traefik.enable=true
-    #   - traefik.http.routers.${APP_NAME}-dev.rule=Host(`dev.${APP_HOST}`)
-    #   - traefik.http.routers.${APP_NAME}-dev.entrypoints=web-80,websecure-443
-    #   - traefik.http.services.${APP_NAME}-dev.loadbalancer.server.port=8080
+    #   - traefik.http.routers.golang-dev.rule=Host(`dev.localhost`)
+    #   - traefik.http.routers.golang-dev.entrypoints=web-80,websecure-443
+    #   - traefik.http.services.golang-dev.loadbalancer.server.port=8080
 
 x-arcane:
   tags: [{ name: "aligotr", color: "green" }]
-  # urls: ["https://${APP_HOST}", "https://dev.${APP_HOST}"]
+  # urls: ["https://localhost", "https://dev.localhost"]

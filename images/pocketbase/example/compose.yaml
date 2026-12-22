@@ -1,12 +1,12 @@
 services:
   dev:
-    container_name: ${APP_NAME}-dev
-    image: aligotr/${APP_NAME}:${APP_IMAGE_TAG}
+    container_name: pocketbase-dev
+    image: aligotr/pocketbase:0.43   # GHCR (GitHub Actions): ghcr.io/aligotr/pocketbase:0.43
     build:
       context: ..
       dockerfile: Dockerfile
       args:
-        IMAGE_VERSION: ${APP_IMAGE_VERSION}
+        IMAGE_VERSION: 0.43.3
     # volumes:
     #   - ./data/pb_data/:/pb/pb_data/:rw
     #   - ./data/pb_migrations/:/pb/pb_migrations/:rw
@@ -23,10 +23,10 @@ services:
     #   APP_CHOWN_VERBOSE: "false"        # true - печатать каждый chown-файл; false - только счётчик
     # labels:
     #   - traefik.enable=true
-    #   - traefik.http.routers.${APP_NAME}-dev.rule=Host(`dev.${APP_HOST}`)
-    #   - traefik.http.routers.${APP_NAME}-dev.entrypoints=web-80,websecure-443
-    #   - traefik.http.services.${APP_NAME}-dev.loadbalancer.server.port=8090
+    #   - traefik.http.routers.pocketbase-dev.rule=Host(`dev.localhost`)
+    #   - traefik.http.routers.pocketbase-dev.entrypoints=web-80,websecure-443
+    #   - traefik.http.services.pocketbase-dev.loadbalancer.server.port=8090
 
 x-arcane:
   tags: [{ name: "aligotr", color: "green" }]
-  # urls: ["https://${APP_HOST}", "https://api.${APP_HOST}"]
+  # urls: ["https://localhost", "https://api.localhost"]
