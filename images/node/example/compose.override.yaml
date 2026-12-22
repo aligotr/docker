@@ -1,0 +1,20 @@
+x-general: &general
+  # Безопасность
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,noexec,nosuid"]
+  # Настройки контейнера
+  restart: unless-stopped
+  environment:
+    TZ: Europe/Moscow
+
+# x-reverse-proxy: &reverse-proxy
+#   networks:
+#     - reverse-proxy
+
+# networks:
+#   reverse-proxy:
+#     external: true
+
+services:
+  dev: {<<: *general}
+  # dev: {<<: [*general, *reverse-proxy]}

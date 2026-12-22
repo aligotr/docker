@@ -1,0 +1,32 @@
+services:
+  dev:
+    container_name: ${APP_NAME}-dev
+    image: aligotr/${APP_NAME}:${APP_IMAGE_TAG}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        IMAGE_VERSION: ${APP_IMAGE_VERSION}
+    # volumes:
+    #   - ./data/app/:/srv/app/:rw
+    #   - ./data/home/:/home/node/:rw
+    #   - ./hooks/:/hooks/:ro
+    # ports:
+    #   - 8080:8080
+    # environment:
+    #   APP_UID: "1000"                   # uid владельца файлов и процесса (например, uid хоста 1000)
+    #   APP_GID: "1000"                   # gid владельца файлов и процесса
+    #   APP_RUN_DIR: /srv/app             # откуда запускать приложение (например, /srv/app/src)
+    #   APP_HOOKS_DIR: /hooks             # каталог хуков
+    #   APP_HOOKS_STRICT: "true"          # true - ошибка хука прерывает запуск; false - продолжаем
+    #   APP_HOOKS_ROOT_STAGES: ""         # стадии от root (например, "before after"); только в стадийном режиме
+    #   APP_CHOWN_VERBOSE: "false"        # true - печатать каждый chown-файл; false - только счётчик
+    # labels:
+    #   - traefik.enable=true
+    #   - traefik.http.routers.${APP_NAME}-dev.rule=Host(`dev.${APP_HOST}`)
+    #   - traefik.http.routers.${APP_NAME}-dev.entrypoints=web-80,websecure-443
+    #   - traefik.http.services.${APP_NAME}-dev.loadbalancer.server.port=8080
+
+x-arcane:
+  tags: [{ name: "aligotr", color: "green" }]
+  # urls: ["https://${APP_HOST}", "https://dev.${APP_HOST}"]
